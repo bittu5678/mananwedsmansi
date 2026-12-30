@@ -1,0 +1,32 @@
+import { useToast } from "@/hooks/use-toast";
+import { Toast, ToastClose, ToastDescription, ToastProvider, ToastTitle, ToastViewport } from "@/components/ui/toast";
+
+export function Toaster() {
+  const { toasts } = useToast();
+
+  return (
+    <ToastProvider>
+      {toasts.map(function ({ id, title, description, action, ...props }) {
+        return (
+          <Toast key={id} {...props}>
+            <div className="grid gap-1.5 w-full">
+              {title && <ToastTitle>{title}</ToastTitle>}
+              {description && (
+                <ToastDescription className="text-sm text-stone-500 leading-relaxed">
+                  {description}
+                </ToastDescription>
+              )}
+            </div>
+            {action && (
+              <div className="flex shrink-0 items-center justify-center">
+                {action}
+              </div>
+            )}
+            <ToastClose />
+          </Toast>
+        );
+      })}
+      <ToastViewport />
+    </ToastProvider>
+  );
+}

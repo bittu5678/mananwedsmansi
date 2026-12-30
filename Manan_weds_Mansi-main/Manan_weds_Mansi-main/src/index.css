@@ -1,0 +1,1006 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts are loaded via <link> in index.html (non-blocking, font-display: swap) */
+
+@layer base {
+  :root {
+    /* Royal Palace Wedding Palette:
+       Deep Royal Maroon #4A0718 | Burgundy #70152C | Antique Gold #C9A45C
+       Champagne Gold #E8D5A3 | Warm Ivory #FFF8EA | Deep Brown #352018 */
+    --background: 40 100% 96%;       /* #FFF8EA Warm Ivory */
+    --foreground: 17 38% 15%;        /* #352018 Deep Brown */
+
+    --card: 40 85% 98%;
+    --card-foreground: 17 38% 15%;
+
+    --popover: 40 85% 98%;
+    --popover-foreground: 17 38% 15%;
+
+    --primary: 345 68% 26%;          /* #70152C Burgundy */
+    --primary-foreground: 40 100% 96%;
+
+    --secondary: 44 60% 90%;
+    --secondary-foreground: 17 38% 15%;
+
+    --muted: 39 45% 91%;
+    --muted-foreground: 20 22% 36%;
+
+    --accent: 40 51% 57%;            /* #C9A45C Antique Gold */
+    --accent-foreground: 345 83% 16%;
+
+    --destructive: 0 74% 44%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 54% 30%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 82% 44%;
+    --warning-foreground: 40 100% 96%;
+
+    --info: 210 64% 40%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 40 45% 78%;
+    --input: 39 38% 80%;
+    --ring: 40 51% 57%;
+
+    --royal-maroon: 345 83% 16%;     /* #4A0718 */
+    --burgundy: 345 68% 26%;         /* #70152C */
+    --burgundy-deep: 345 83% 16%;
+    --gold: 40 51% 57%;              /* #C9A45C */
+    --gold-light: 44 60% 77%;        /* #E8D5A3 */
+    --ivory: 40 100% 96%;            /* #FFF8EA */
+    --deep-brown: 17 38% 15%;        /* #352018 */
+    --blush: 348 56% 93%;
+    --blush-deep: 348 45% 80%;
+
+    --radius: 0.75rem;
+
+    --gradient-romance: linear-gradient(135deg, hsl(40 100% 96%), hsl(44 60% 91%), hsl(348 55% 93%));
+    --gradient-gold: linear-gradient(135deg, hsl(44 60% 77%), hsl(40 51% 57%));
+    --shadow-soft: 0 16px 42px -14px hsl(345 70% 18% / 0.22);
+
+    --sidebar-background: 40 90% 95%;
+    --sidebar-foreground: 17 38% 15%;
+    --sidebar-primary: 345 68% 26%;
+    --sidebar-primary-foreground: 40 100% 96%;
+    --sidebar-accent: 44 55% 88%;
+    --sidebar-accent-foreground: 17 38% 15%;
+    --sidebar-border: 40 45% 80%;
+    --sidebar-ring: 40 51% 57%;
+  }
+
+  .dark {
+    --background: 345 45% 7%;         /* Deep Burgundy-Charcoal #19090E */
+    --foreground: 40 60% 94%;         /* Warm Ivory Text #F8F0DF */
+
+    --card: 345 38% 11%;              /* Rich Dark Maroon-Charcoal #261118 */
+    --card-foreground: 40 60% 94%;
+
+    --popover: 345 38% 11%;
+    --popover-foreground: 40 60% 94%;
+
+    --primary: 40 65% 65%;            /* Luminous Antique Gold #DFB86B */
+    --primary-foreground: 345 70% 11%;
+
+    --secondary: 345 28% 17%;
+    --secondary-foreground: 40 55% 92%;
+
+    --muted: 345 24% 16%;
+    --muted-foreground: 38 28% 76%;
+
+    --accent: 40 58% 60%;
+    --accent-foreground: 345 70% 11%;
+
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 55% 48%;
+    --success-foreground: 152 60% 10%;
+
+    --warning: 38 85% 58%;
+    --warning-foreground: 345 70% 11%;
+
+    --info: 210 75% 62%;
+    --info-foreground: 345 70% 11%;
+
+    --border: 40 35% 30%;
+    --input: 345 26% 24%;
+    --ring: 40 65% 65%;
+
+    --royal-maroon: 345 83% 14%;
+    --burgundy: 40 65% 65%;
+    --burgundy-deep: 345 80% 10%;
+    --gold: 40 62% 62%;
+    --gold-light: 44 65% 79%;
+    --ivory: 345 45% 7%;
+    --deep-brown: 40 60% 94%;
+    --blush: 345 32% 16%;
+    --blush-deep: 345 30% 24%;
+
+    --gradient-romance: linear-gradient(135deg, hsl(345 45% 8%), hsl(345 42% 11%), hsl(345 50% 9%));
+    --gradient-gold: linear-gradient(135deg, hsl(44 65% 78%), hsl(40 58% 58%));
+    --shadow-soft: 0 18px 46px -14px hsl(0 0% 0% / 0.65);
+
+    --sidebar-background: 345 42% 9%;
+    --sidebar-foreground: 40 60% 94%;
+    --sidebar-primary: 40 65% 65%;
+    --sidebar-primary-foreground: 345 70% 11%;
+    --sidebar-accent: 345 28% 17%;
+    --sidebar-accent-foreground: 40 60% 94%;
+    --sidebar-border: 40 35% 30%;
+    --sidebar-ring: 40 65% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased transition-colors duration-300;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--gold));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-script {
+    font-family: "Great Vibes", cursive;
+  }
+
+  .font-serif-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  .text-burgundy {
+    color: hsl(var(--burgundy));
+  }
+
+  .bg-burgundy {
+    background-color: hsl(var(--burgundy));
+  }
+
+  .bg-burgundy-deep {
+    background-color: hsl(var(--royal-maroon));
+  }
+
+  .bg-blush {
+    background-color: hsl(var(--blush));
+  }
+
+  .bg-blush-deep {
+    background-color: hsl(var(--blush-deep));
+  }
+
+  .bg-ivory {
+    background-color: hsl(var(--ivory));
+  }
+
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+
+  .text-champagne {
+    color: hsl(var(--gold-light));
+  }
+
+  .bg-gold {
+    background-color: hsl(var(--gold));
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  .gradient-romance {
+    background: var(--gradient-romance);
+  }
+
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+}
+
+/* ===== Core & Royal Palace Keyframes ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate3d(42px, 108vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bellGentleSway {
+  0%, 100% {
+    transform: rotate(-2.8deg);
+  }
+  50% {
+    transform: rotate(2.8deg);
+  }
+}
+
+@keyframes bellSecondarySway {
+  0%, 100% {
+    transform: rotate(2.2deg);
+  }
+  50% {
+    transform: rotate(-2.2deg);
+  }
+}
+
+@keyframes bellClapperLag {
+  0%, 100% {
+    transform: translate3d(-1.2px, 0, 0) rotate(-3.5deg);
+  }
+  50% {
+    transform: translate3d(1.2px, 0, 0) rotate(3.5deg);
+  }
+}
+
+@keyframes diyaFlicker {
+  0%, 100% {
+    transform: scale(1, 1) skewX(0deg);
+    opacity: 0.9;
+  }
+  28% {
+    transform: scale(1.07, 1.14) skewX(-2deg);
+    opacity: 1;
+  }
+  56% {
+    transform: scale(0.95, 1.03) skewX(1.8deg);
+    opacity: 0.86;
+  }
+  82% {
+    transform: scale(1.04, 1.1) skewX(-1deg);
+    opacity: 0.96;
+  }
+}
+
+@keyframes diyaCoreFlicker {
+  0%, 100% {
+    transform: scale(0.96, 1) translateY(0);
+    opacity: 0.92;
+  }
+  40% {
+    transform: scale(1.06, 1.12) translateY(-0.8px);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(0.92, 0.98) translateY(0.4px);
+    opacity: 0.88;
+  }
+}
+
+@keyframes diyaHaloPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.36;
+  }
+}
+
+@keyframes borderShimmer {
+  0%, 100% {
+    border-color: hsl(40 51% 57% / 0.42);
+  }
+  50% {
+    border-color: hsl(44 60% 77% / 0.82);
+  }
+}
+
+@keyframes ganeshSoftGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes garlandGentleSway {
+  0%, 100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes garlandSecondaryDrift {
+  0%, 100% {
+    transform: rotate(2.1deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-2.1deg) translate3d(0, 1.5px, 0);
+  }
+}
+
+@keyframes garlandSwagBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(0, 1.8px, 0) scaleY(1.025);
+  }
+}
+
+@keyframes havanFlameFlicker {
+  0%, 100% {
+    transform: scale(1, 1) skewX(0deg);
+    opacity: 0.94;
+  }
+  33% {
+    transform: scale(1.06, 1.1) skewX(-2.2deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(0.95, 1.04) skewX(2deg);
+    opacity: 0.88;
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(8px, -74px, 0) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  /* Royal Indian Palace Surfaces */
+  .section-luxe {
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 0%, hsl(44 60% 85% / 0.45) 0%, transparent 62%),
+      radial-gradient(ellipse 75% 55% at 50% 100%, hsl(348 56% 90% / 0.36) 0%, transparent 62%),
+      hsl(var(--ivory));
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  .dark .section-luxe {
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 0%, hsl(345 65% 18% / 0.52) 0%, transparent 62%),
+      radial-gradient(ellipse 75% 55% at 50% 100%, hsl(40 51% 32% / 0.16) 0%, transparent 62%),
+      hsl(var(--background));
+  }
+
+  .section-royal {
+    position: relative;
+    background-color: #4A0718;
+    background-image:
+      radial-gradient(circle at 22% 18%, hsl(345 68% 26% / 0.88), transparent 55%),
+      radial-gradient(circle at 82% 82%, hsl(40 51% 35% / 0.28), transparent 55%),
+      linear-gradient(160deg, #4A0718 0%, #70152C 55%, #4A0718 100%);
+  }
+
+  .dark .section-royal {
+    background-color: #24040C;
+    background-image:
+      radial-gradient(circle at 22% 18%, hsl(345 72% 18% / 0.92), transparent 55%),
+      radial-gradient(circle at 82% 82%, hsl(40 55% 42% / 0.2), transparent 55%),
+      linear-gradient(160deg, #1E040B 0%, #3F0A18 55%, #160308 100%);
+  }
+
+  .palace-pattern {
+    background-image: radial-gradient(hsl(40 51% 57% / 0.14) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .section-royal.palace-pattern {
+    background-color: #4A0718;
+    background-image:
+      radial-gradient(hsl(40 51% 57% / 0.16) 1px, transparent 1px),
+      radial-gradient(circle at 22% 18%, hsl(345 68% 26% / 0.88), transparent 55%),
+      radial-gradient(circle at 82% 82%, hsl(40 51% 35% / 0.28), transparent 55%),
+      linear-gradient(160deg, #4A0718 0%, #70152C 55%, #4A0718 100%);
+    background-size: 28px 28px, 100% 100%, 100% 100%, 100% 100%;
+  }
+
+  .dark .section-royal.palace-pattern {
+    background-color: #1E040B;
+    background-image:
+      radial-gradient(hsl(40 55% 62% / 0.16) 1px, transparent 1px),
+      radial-gradient(circle at 22% 18%, hsl(345 72% 18% / 0.92), transparent 55%),
+      radial-gradient(circle at 82% 82%, hsl(40 55% 42% / 0.2), transparent 55%),
+      linear-gradient(160deg, #1E040B 0%, #3F0A18 55%, #160308 100%);
+    background-size: 28px 28px, 100% 100%, 100% 100%, 100% 100%;
+  }
+
+  .card-luxe {
+    background: linear-gradient(180deg, hsl(40 90% 99%) 0%, hsl(40 100% 96%) 100%);
+    border: 1px solid hsl(40 51% 57% / 0.38);
+    box-shadow:
+      0 1px 0 hsl(44 60% 77% / 0.35) inset,
+      0 18px 46px -22px hsl(345 70% 18% / 0.18);
+    transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1), border-color 250ms ease, background 250ms ease;
+  }
+
+  .dark .card-luxe {
+    background: linear-gradient(180deg, hsl(345 38% 12%) 0%, hsl(345 42% 9%) 100%);
+    border: 1px solid hsl(40 55% 58% / 0.34);
+    box-shadow:
+      0 1px 0 hsl(44 60% 77% / 0.14) inset,
+      0 20px 50px -22px hsl(0 0% 0% / 0.72);
+  }
+
+  .card-luxe:hover {
+    border-color: hsl(40 51% 57% / 0.72);
+    box-shadow:
+      0 1px 0 hsl(44 60% 77% / 0.5) inset,
+      0 24px 54px -22px hsl(345 70% 18% / 0.28);
+  }
+
+  .dark .card-luxe:hover {
+    border-color: hsl(44 65% 74% / 0.65);
+    box-shadow:
+      0 1px 0 hsl(44 60% 77% / 0.24) inset,
+      0 24px 56px -20px hsl(0 0% 0% / 0.85);
+  }
+
+  .ornate-frame {
+    position: relative;
+    border: 1px solid hsl(40 51% 57% / 0.55);
+    box-shadow: 0 0 0 6px hsl(var(--ivory)), 0 0 0 7px hsl(40 51% 57% / 0.28), var(--shadow-soft);
+  }
+
+  .animated-gold-border {
+    animation: borderShimmer 4.5s ease-in-out infinite;
+  }
+
+  .bell-sway {
+    transform-origin: top center;
+    animation: bellGentleSway 4.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .bell-secondary-sway {
+    transform-origin: top center;
+    animation: bellSecondarySway 5.4s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .bell-clapper-sway {
+    transform-origin: top center;
+    animation: bellClapperLag 4.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .diya-flame {
+    transform-origin: bottom center;
+    animation: diyaFlicker 1.9s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .diya-flame-core {
+    transform-origin: bottom center;
+    animation: diyaCoreFlicker 1.45s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .diya-halo-pulse {
+    transform-origin: center;
+    animation: diyaHaloPulse 2.2s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .ganesh-soft-glow {
+    animation: ganeshSoftGlow 3.2s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .garland-sway {
+    transform-origin: top center;
+    animation: garlandGentleSway 4.8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .garland-sway-secondary {
+    transform-origin: top center;
+    animation: garlandSecondaryDrift 5.8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .garland-swag-breathe {
+    transform-origin: top center;
+    animation: garlandSwagBreathe 5.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .havan-flame {
+    animation: havanFlameFlicker 1.35s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .havan-ember {
+    animation: emberRise 2.4s ease-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .double-gold-card {
+    background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+    border: 2px solid #C9A45C;
+    box-shadow:
+      inset 0 0 0 5px #ffffff,
+      inset 0 0 0 6.5px #E8D5A3,
+      0 24px 60px -18px rgba(0, 0, 0, 0.72);
+    transition: background 300ms ease, color 300ms ease;
+  }
+
+  .dark .double-gold-card {
+    background: linear-gradient(180deg, #240912 0%, #17060C 100%);
+    border: 2px solid #C9A45C;
+    box-shadow:
+      inset 0 0 0 5px #1B070E,
+      inset 0 0 0 6.5px rgba(232, 213, 163, 0.55),
+      0 24px 60px -18px rgba(0, 0, 0, 0.88);
+  }
+
+  .petal-item {
+    position: fixed;
+    top: -5vh;
+    pointer-events: none;
+    z-index: 30;
+    will-change: transform, opacity;
+    animation-name: petalFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes curtainOpenLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-105%); }
+}
+
+@keyframes curtainOpenRight {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(105%); }
+}
+
+@keyframes valanceLift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-110%); }
+}
+
+@keyframes ropeSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@layer utilities {
+  .img-skeleton {
+    background: linear-gradient(90deg, hsl(var(--blush) / 0.5) 0%, hsl(var(--blush-deep) / 0.4) 50%, hsl(var(--blush) / 0.5) 100%);
+    background-size: 800px 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .img-fade-in {
+    opacity: 0;
+    transition: opacity 600ms ease-out;
+  }
+
+  .img-fade-in.is-loaded {
+    opacity: 1;
+  }
+
+  /* ===== Premium velvet curtain (parda) — preserved & refined ===== */
+  .curtain-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 54%;
+    z-index: 20;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(90deg,
+        #4A0718 0px,
+        #70152C 22px,
+        #390511 44px,
+        #70152C 66px),
+      linear-gradient(180deg, #4A0718 0%, #70152C 55%, #4A0718 100%);
+    box-shadow:
+      inset 0 0 80px hsl(0 0% 0% / 0.55),
+      0 20px 50px hsl(0 0% 0% / 0.45);
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+  .curtain-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(180deg, #E8D5A3, #C9A45C, #E8D5A3);
+    box-shadow: 0 0 14px hsl(40 51% 57% / 0.65);
+  }
+
+  .curtain-left {
+    left: 0;
+    transform-origin: left center;
+    animation: curtainOpenLeft 2.4s cubic-bezier(0.7, 0, 0.2, 1) 0.35s forwards;
+  }
+
+  .curtain-left::before {
+    right: 0;
+  }
+
+  .curtain-right {
+    right: 0;
+    transform-origin: right center;
+    animation: curtainOpenRight 2.4s cubic-bezier(0.7, 0, 0.2, 1) 0.35s forwards;
+  }
+
+  .curtain-right::before {
+    left: 0;
+  }
+
+  .curtain-valance {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 110px;
+    z-index: 21;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(90deg,
+        hsl(0 0% 0% / 0.18) 0px,
+        hsl(0 0% 100% / 0.04) 30px,
+        hsl(0 0% 0% / 0.18) 60px),
+      linear-gradient(180deg, #4A0718 0%, #70152C 60%, #4A0718 100%);
+    border-bottom: 2px solid #C9A45C;
+    box-shadow: 0 12px 32px hsl(0 0% 0% / 0.55), inset 0 -8px 24px hsl(0 0% 0% / 0.5);
+    animation: valanceLift 1.6s cubic-bezier(0.77, 0, 0.175, 1) 2.4s forwards;
+  }
+
+  .curtain-valance::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    height: 3px;
+    background: linear-gradient(90deg, #E8D5A3, #9B7B3C, #E8D5A3);
+    box-shadow: 0 0 8px hsl(40 51% 57% / 0.6);
+  }
+
+  .curtain-valance::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -18px;
+    height: 26px;
+    background:
+      radial-gradient(circle at 24px 0, #4A0718 20px, transparent 21px) repeat-x,
+      radial-gradient(circle at 24px 0, hsl(40 51% 57% / 0.92) 22px, transparent 23px) repeat-x;
+    background-size: 48px 26px, 48px 26px;
+    background-position: 0 0, 0 2px;
+    filter: drop-shadow(0 6px 6px hsl(0 0% 0% / 0.4));
+  }
+
+  .curtain-tassel {
+    position: absolute;
+    top: 110px;
+    width: 18px;
+    z-index: 22;
+    pointer-events: none;
+    transform-origin: top center;
+    animation: ropeSway 4s ease-in-out 2.6s infinite;
+  }
+
+  .curtain-tassel::before {
+    content: "";
+    display: block;
+    width: 3px;
+    height: 60px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #E8D5A3, #C9A45C);
+    box-shadow: 0 0 6px hsl(40 51% 57% / 0.5);
+  }
+
+  .curtain-tassel::after {
+    content: "";
+    display: block;
+    width: 18px;
+    height: 32px;
+    margin: -2px auto 0;
+    background:
+      radial-gradient(ellipse at 50% 20%, #E8D5A3 0%, #C9A45C 70%),
+      repeating-linear-gradient(90deg, #E8D5A3 0 2px, #9B7B3C 2px 4px);
+    border-radius: 6px 6px 10px 10px;
+    box-shadow: 0 6px 12px hsl(0 0% 0% / 0.5), inset 0 -4px 6px hsl(0 0% 0% / 0.4);
+  }
+
+  .tassel-left {
+    left: calc(50% - 34px);
+  }
+
+  .tassel-right {
+    right: calc(50% - 34px);
+  }
+}
+
+/* ===== Cinematic Bride & Groom Entrance Keyframes ===== */
+@keyframes goldParticleRise {
+  0% {
+    transform: translate3d(0, 12vh, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(18px, -78vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes walkingGait {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes brideDupattaFlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(6px, -4px, 0) rotate(1.5deg) scale(1.03);
+    opacity: 0.7;
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.35);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    transform: scale(0.7) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.18) rotate(25deg);
+    opacity: 1;
+  }
+}
+
+@keyframes welcomePetalDrop {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(28px, 340px, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ctaGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 22px hsl(44 60% 77% / 0.38), 0 10px 28px -10px hsl(0 0% 0% / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 36px hsl(44 60% 77% / 0.65), 0 14px 34px -10px hsl(0 0% 0% / 0.6);
+  }
+}
+
+@layer utilities {
+  .gold-particle {
+    position: absolute;
+    bottom: -4vh;
+    border-radius: 9999px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    background: radial-gradient(circle, #E8D5A3 0%, hsl(40 51% 57% / 0.25) 70%, transparent 100%);
+    animation: goldParticleRise linear infinite;
+  }
+
+  .walking-gait {
+    animation: walkingGait 0.65s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .dupatta-shimmer {
+    animation: brideDupattaFlow 3.4s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .sparkle-burst-ring {
+    animation: sparkleBurst 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  .twinkle-star {
+    animation: twinkleStar 2.4s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .welcome-petal-drop {
+    animation: welcomePetalDrop linear infinite;
+    will-change: transform, opacity;
+  }
+
+  .cta-gold-glow {
+    animation: ctaGlowPulse 2.8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up, .animate-float {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .img-fade-in {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .img-skeleton {
+    animation: none !important;
+  }
+
+  .petal-item,
+  .gold-particle,
+  .welcome-petal-drop {
+    display: none !important;
+  }
+
+  .walking-gait,
+  .dupatta-shimmer,
+  .twinkle-star,
+  .cta-gold-glow,
+  .bell-sway,
+  .bell-secondary-sway,
+  .bell-clapper-sway,
+  .diya-flame,
+  .diya-flame-core,
+  .diya-halo-pulse,
+  .animated-gold-border,
+  .ganesh-soft-glow,
+  .garland-sway,
+  .garland-sway-secondary,
+  .garland-swag-breathe,
+  .havan-flame,
+  .havan-ember {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .curtain-left {
+    transform: translateX(-105%) !important;
+    animation: none !important;
+  }
+
+  .curtain-right {
+    transform: translateX(105%) !important;
+    animation: none !important;
+  }
+
+  .curtain-valance {
+    transform: translateY(-110%) !important;
+    animation: none !important;
+  }
+
+  .curtain-tassel {
+    animation: none !important;
+  }
+}
