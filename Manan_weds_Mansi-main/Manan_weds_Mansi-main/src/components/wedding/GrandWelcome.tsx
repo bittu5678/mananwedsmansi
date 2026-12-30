@@ -91,6 +91,16 @@ export const GrandWelcome = ({ data, onEnter }: GrandWelcomeProps) => {
     }, 600);
   };
 
+  // ✨ Auto-enter after scene 6 completes (no click needed)
+  useEffect(() => {
+    if (scene < 6 || exiting) return;
+    const timer = window.setTimeout(() => {
+      handleEnter();
+    }, 1500);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scene, exiting]);
+
   const groomTransform =
     scene < 2
       ? "-translate-x-[55vw] opacity-0"
@@ -169,8 +179,17 @@ export const GrandWelcome = ({ data, onEnter }: GrandWelcomeProps) => {
 
       {/* Main Centered Royal Stage */}
       <div className="relative z-20 min-h-full flex flex-col items-center justify-center px-4 py-8 sm:py-10 text-center max-w-4xl mx-auto">
-        <p className="text-xs sm:text-sm uppercase tracking-[0.3em] text-amber-300/90 mb-6 animate-pulse">
+        <p className="text-xs sm:text-sm uppercase tracking-[0.3em] text-amber-300/90 mb-2 animate-pulse">
           {data.welcome.celebrationKicker}
+        </p>
+
+        {/* Gagan Anand (Sonu) Highlight */}
+        <p className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-amber-200/80 mb-6">
+          With best compliments from{" "}
+          <span className="text-amber-300 font-bold underline decoration-amber-400/70 underline-offset-4">
+            Gagan Anand (Sonu)
+          </span>{" "}
+          &amp; Family
         </p>
 
         {/* Couple Stage */}
